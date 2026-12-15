@@ -1,6 +1,6 @@
 {
   "lock": false,
-  "version": "0.1.26",
+  "version": "0.1.27",
   "minimumDependencyAge": {
     "age": "P1D",
     "exclude": ["jsr:@jakeave/scripture-ref"]
