@@ -42,6 +42,9 @@ No button has a visible border. Use only these kinds:
 
 - Glass, rises above the search bar, radius `22px`, grab handle at the top
   (`2.2rem` × `.3rem`, `--line`).
+- Dragging the grab bar (or arrow keys on it) sets a lower height, never more
+  than the content; the body scrolls. Released very low, it closes (search
+  sheets minimize).
 - Sizes to its content up to near full height, then scrolls inside. A footer
   with the view's primary action stays pinned, separated by a `--line` rule.
 - Header pattern: back link (`btn-subtle`, "‹ Previous view") on the left, view

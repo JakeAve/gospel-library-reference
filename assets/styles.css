@@ -394,8 +394,11 @@ body:has(.sheet:not(.min)) .page {
   width: auto;
   max-width: var(--col);
   height: auto;
-  max-height: calc(100dvh - var(--bar-h) - var(--bar-gap) - 1.5rem -
-    env(safe-area-inset-top));
+  /* --drag is the height picked by dragging the grab bar */
+  max-height: min(
+    var(--drag, 100dvh),
+    100dvh - var(--bar-h) - var(--bar-gap) - 1.5rem - env(safe-area-inset-top)
+  );
   margin: 0 auto;
   padding: 0;
   display: flex;
@@ -411,7 +414,10 @@ body:has(.sheet:not(.min)) .page {
 }
 body:not(:has(.searchbar)) .sheet {
   bottom: var(--bar-gap);
-  max-height: calc(100dvh - var(--bar-gap) - 1rem - env(safe-area-inset-top));
+  max-height: min(
+    var(--drag, 100dvh),
+    100dvh - var(--bar-gap) - 1rem - env(safe-area-inset-top)
+  );
 }
 @keyframes rise {
   from {
@@ -422,7 +428,7 @@ body:not(:has(.searchbar)) .sheet {
   flex: none;
   width: 2.2rem;
   height: .3rem;
-  margin: .5rem auto .1rem;
+  margin: .5rem auto 0;
   border-radius: var(--r-pill);
   background: var(--line);
 }
@@ -433,9 +439,14 @@ body:not(:has(.searchbar)) .sheet {
   align-content: start;
   min-height: 44px;
   color: var(--acc);
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
-.grab-bar .grab {
-  margin-bottom: 0;
+.grab-bar:active {
+  cursor: grabbing;
+  transform: none;
 }
 .grab-title {
   display: inline-flex;
