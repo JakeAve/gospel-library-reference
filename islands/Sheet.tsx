@@ -75,9 +75,11 @@ export default function Sheet() {
   }
 
   function onPointerMove(e: PointerEvent) {
-    if (!start.current) return;
+    // No capture means the drag ended somewhere we didn't hear about.
+    const bar = e.currentTarget as Element;
+    if (!start.current || !bar.hasPointerCapture(e.pointerId)) return;
     const dy = e.clientY - start.current.y;
-    if (!dragged.current && Math.abs(dy) < 4) return;
+    if (!dragged.current && Math.abs(dy) < 8) return;
     dragged.current = true;
     if (minimized.peek()) {
       if (dy > 0) return;
@@ -95,7 +97,12 @@ export default function Sheet() {
     if (h < CLOSE_BELOW && (from.min || from.h - h >= 48)) {
       setHeight(null);
       dismiss();
-    } else trim();
+      return;
+    }
+    // Small pulls can't add up to a sliver.
+    const floor = Math.min(CLOSE_BELOW, from.h);
+    if (h < floor) setHeight(floor);
+    trim();
   }
 
   function onClick(e: MouseEvent) {
